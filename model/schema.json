@@ -1,0 +1,29 @@
+{
+  "model_version": "v1",
+  "feature_order": [
+    "Type_L",
+    "Type_M",
+    "Type_H",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]"
+  ],
+  "units": {
+    "Air temperature [K]": "K",
+    "Process temperature [K]": "K",
+    "Rotational speed [rpm]": "rpm",
+    "Torque [Nm]": "Nm",
+    "Tool wear [min]": "min"
+  },
+  "type_values": [
+    "L",
+    "M",
+    "H"
+  ],
+  "threshold": 0.3,
+  "seed": 42,
+  "split": "70/15/15 stratified",
+  "threshold_note": "Chosen on validation set: best F1 for failure class (0.776 vs 0.711 at 0.5)"
+}
