@@ -87,6 +87,11 @@ X = preprocess(records, encoder)   # validated and ready for the model
 
 `tests/test_client.py` covers the validation rules, the feature order, and the threshold rule. To run it you need Python 3.10 or later and the packages in `requirements.txt`:
 
+```
+pip install -r requirements.txt pytest
+python -m pytest
+```
+
 ## Responsible operation and cleanup
 
 - No real-time endpoint was created, so there was nothing to delete and no idle endpoint cost. All inference used Batch Transform jobs, which stop on their own when they finish.
