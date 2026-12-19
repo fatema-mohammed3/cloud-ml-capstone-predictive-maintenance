@@ -61,15 +61,15 @@ To rerun, you need an AWS SageMaker notebook with an execution role and an S3 bu
 | Threshold 0.3 (validation) | precision 0.809, recall 0.745, F1 0.776 (chosen) |
 | Deployed test result at 0.3 | confusion matrix [[1440, 9], [14, 37]]; failure precision 0.80, recall 0.73, F1 0.76; accuracy 0.98 |
 | Batch job (1,500 records) | 112.6 s processing, 276.7 s total including startup |
-| Client tests | 4 of 4 invalid inputs rejected; 6 of 6 valid cases matched the expected class |
-| Consistency | local and cloud scores matched for all 6 records |
+| Client tests | 4 of 4 invalid inputs rejected; 6 of 6 selected valid test rows (3 failures, 3 normal) matched the expected class |
+| Consistency | local and cloud scores matched (within 0.001) for all 6 records |
 | Model file | `model.tar.gz`, 20.4 KB |
 
 The baseline looks accurate but finds no failures. The trained model finds about 73% of failures on the test set, with 9 false alarms in 1,449 normal records. Lowering the threshold caught a real failure that scored 0.4137, which a 0.5 threshold would have missed.
 
 ## Using the client
 
-`src/client.py` checks each record **before** anything is sent to AWS: missing fields, unsupported `Type`, non-numeric values and non-finite values. Valid records are encoded with the saved encoder in the same feature order as training.
+`src/client.py` checks each record **before** anything is sent to AWS: missing fields, unsupported `Type`, non-numeric values and non-finite values. Valid records are encoded with the saved encoder in the same feature order as training. The call that sends records to SageMaker (`predict_cloud`) is in the notebook, section 9.
 
 ```python
 import sys, json, joblib
@@ -85,7 +85,7 @@ X = preprocess(records, encoder)   # validated and ready for the model
 
 ## Tests
 
-`tests/test_client.py` covers the validation rules, the feature order, and the threshold rule. To run it you need Python 3.10 or later and the packages in `requirements.txt`:
+`tests/test_client.py` covers the validation rules, the feature order, and the threshold rule. To run it you need Python 3.10 (the version used in the lab) and the packages in `requirements.txt`:
 
 ```
 pip install -r requirements.txt pytest
