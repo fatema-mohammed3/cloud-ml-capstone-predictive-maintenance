@@ -105,6 +105,40 @@ python -m pytest
 - The model predicts a failure state for the readings given, not a future failure date.
 - Only one controlled change (the threshold) was tried; hyperparameters were not tuned.
 
+## Prediction examples
+
+Six valid test rows were scored by a SageMaker Batch Transform job (threshold 0.3, model version v1):
+
+| Row | Expected | Predicted | Score |
+|---|---|---|---|
+| 1391 | 1 | 1 | 0.9813 |
+| 3829 | 1 | 1 | 0.4137 |
+| 926 | 1 | 1 | 0.8814 |
+| 1529 | 0 | 0 | 0.0004 |
+| 8572 | 0 | 0 | 0.0006 |
+| 4330 | 0 | 0 | 0.0014 |
+
+Four invalid inputs are rejected by the client before anything is sent to AWS:
+
+| Case | Result |
+|---|---|
+| Missing field (Torque) | rejected: missing field: Torque [Nm] |
+| Type X | rejected: unsupported Type |
+| Torque abc | rejected: non-numeric: Torque [Nm] |
+| Torque infinity | rejected: non-finite: Torque [Nm] |
+
+## Settings to configure
+
+The notebook takes the S3 bucket from `session.default_bucket()` and the role from `get_execution_role()`. The S3 prefix is the `prefix` variable (default `capstone-ai4i`). Do not hard-code account IDs, keys or tokens.
+
+## Submission
+
+Moodle submission: GitHub tag `v1.0`. The published files contain no keys, tokens or account IDs. The raw notebook and the screenshots are only in the private Moodle ZIP.
+
+## Acknowledgements
+
+The workflow follows the Module 3 labs (training, deployment and evaluation on SageMaker), adapted to this dataset. No AWS Academy solution notebooks are published. The dataset is credited above. Generative AI (Claude, Anthropic) helped plan the workflow and draft code and documentation. I ran the code in the lab and checked the results against my own outputs.
+
 ## Licence and credits
 
 Code: MIT (see `LICENSE`). Dataset: CC BY 4.0, UCI Machine Learning Repository. AWS Academy lab notebooks are not included in this repository.
